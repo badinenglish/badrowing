@@ -7,14 +7,14 @@
 <title>Bad Rowing — Balap Kuis</title>
 <style>
 :root{--ice:#E6F0FA;--ocean:#174A7C;--aqua:#2FD3A0;--bg:var(--ice);--panel:var(--ocean);--panel2:var(--ice);--text:var(--ocean);--muted:#587b9b;--lime:var(--aqua);--pink:#c64d6d;--cyan:var(--aqua);--radius:20px}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;touch-action:manipulation}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;touch-action:manipulation}
 body{background:radial-gradient(ellipse at 50% -10%,#c4dced 0,transparent 55%),var(--bg)}
 button,input,select{font:inherit}button{border:0;cursor:pointer;color:var(--ocean);font-weight:800}
-#app{height:100dvh;max-width:520px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);position:relative}
+#app{height:100dvh;max-height:100dvh;max-width:520px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px max(12px,env(safe-area-inset-bottom));position:relative;overflow-y:auto;overscroll-behavior:contain}
 .top{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 10px;flex-shrink:0}
 .brand{font-weight:1000;letter-spacing:1.5px;font-size:19px}.brand span{color:var(--ocean)}
 .pill{font-size:11px;font-weight:900;letter-spacing:.7px;border:1px solid #b9d0e5;background:#ffffff;padding:7px 10px;border-radius:99px;color:var(--ocean)}
-.screen{display:none;flex:1;min-height:0}.screen.active{display:flex;flex-direction:column}
+.screen{display:none;flex:1;min-height:0}.screen.active{display:flex;flex-direction:column}#setup{overflow-y:auto;overscroll-behavior:contain;padding-bottom:10px}
 .hero{margin:12px 0 18px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--cyan);text-transform:uppercase}
 h1{font-size:clamp(34px,9vw,48px);line-height:.98;margin:8px 0 12px;font-weight:1000;letter-spacing:-1.5px}h1 em{font-style:normal;color:var(--aqua)}
 .sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
@@ -26,10 +26,8 @@ h1{font-size:clamp(34px,9vw,48px);line-height:.98;margin:8px 0 12px;font-weight:
 .chips{display:flex;gap:7px;flex-wrap:wrap}
 .chip{background:var(--ice);border:1px solid var(--ice);padding:9px 11px;border-radius:12px;font-size:12px;font-weight:800;color:var(--ocean)}
 .chip.selected{background:var(--aqua);color:var(--ocean);border-color:var(--aqua)}
-.colors{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
-.swatch{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 1px #ffffff55}
-.swatch.selected{border-color:white;outline:2px solid var(--aqua);outline-offset:2px}
-.primary{width:100%;background:var(--aqua);color:var(--ocean);padding:16px;border-radius:16px;font-size:15px;box-shadow:0 5px 0 #1da77c;transition:transform .12s}
+.photo-picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.photo-preview{width:76px;height:76px;flex:0 0 76px;object-fit:cover;border:5px solid #fff;border-radius:18px;background:var(--ice);box-shadow:0 4px 0 #b9d0e5;transform:rotate(-4deg)}.photo-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.upload-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ice);color:var(--ocean);border:2px dashed #b9d0e5;border-radius:14px;padding:12px 14px;font-size:12px;font-weight:900}.upload-help{font-size:10px;color:var(--ice);line-height:1.4;margin-top:8px}
+.primary{display:block;flex-shrink:0;position:relative;width:100%;min-height:54px;white-space:normal;overflow-wrap:anywhere;background:var(--aqua);color:var(--ocean);padding:16px;border-radius:16px;font-size:15px;box-shadow:0 5px 0 #1da77c;transition:transform .12s}
 .primary:active{transform:translateY(3px);box-shadow:0 2px 0 #1da77c}
 .secondary{background:var(--ocean);border:1px solid var(--ocean);color:var(--ice);padding:12px 14px;border-radius:14px;font-size:13px}
 .note{font-size:11px;color:var(--ice);line-height:1.45;margin:10px 2px}
@@ -37,12 +35,12 @@ h1{font-size:clamp(34px,9vw,48px);line-height:.98;margin:8px 0 12px;font-weight:
 .racehead{display:flex;justify-content:space-between;align-items:center;margin:2px 0 8px;gap:8px}
 .racehead strong{font-size:13px}.racehead small{color:var(--muted);font-size:11px}
 .track{position:relative;flex:1;min-height:180px;border:2px solid #2d6596;border-radius:20px;overflow:hidden;background:linear-gradient(90deg,#174A7C,#286b9f 50%,#174A7C);box-shadow:inset 0 0 30px #0b3458}
-.track:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 24px,#ffffff15 25px 27px),repeating-linear-gradient(90deg,transparent 0 24%,#ffffff20 24.2% 24.6%);pointer-events:none}
+.track:before{content:"";position:absolute;inset:-50% 0;background:repeating-linear-gradient(180deg,transparent 0 22px,#ffffff16 23px 25px),repeating-linear-gradient(90deg,transparent 0 24%,#ffffff20 24.2% 24.6%);pointer-events:none;animation:waterFlow 3.8s linear infinite}.track:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 35%,#ffffff12 0 2px,transparent 3px),radial-gradient(ellipse at 75% 70%,#ffffff12 0 2px,transparent 3px);background-size:95px 70px,130px 90px;pointer-events:none;animation:waterShimmer 4s ease-in-out infinite alternate}@keyframes waterFlow{from{transform:translateY(0)}to{transform:translateY(50%)}}@keyframes waterShimmer{from{opacity:.35}to{opacity:.85}}
 .finish{position:absolute;top:8%;left:0;width:100%;height:12px;background:repeating-linear-gradient(90deg,#fff 0 12px,#222 12px 24px);border:1px solid #fff;z-index:2}
 .finishlabel{position:absolute;top:3%;right:10px;font-size:9px;font-weight:1000;letter-spacing:1px;color:white;background:#174A7Cdd;padding:4px 7px;border-radius:6px;z-index:3}
 .lane{position:absolute;top:0;bottom:0;width:25%;border-right:1px dashed #ffffff3b}
 .boat{position:absolute;left:50%;transform:translate(-50%,-50%);width:38px;height:50px;transition:top .35s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 5px 3px #071a2b88);z-index:4}
-.boat svg{width:100%;height:100%;overflow:visible}
+.boat svg{width:100%;height:100%;overflow:visible}.boat .sticker{display:block;width:48px;height:48px;object-fit:cover;border:4px solid #fff;border-radius:13px;background:#fff;box-shadow:0 4px 0 #b9d0e5;transform:rotate(-5deg)}.boat .bot-sticker{display:flex;width:48px;height:48px;align-items:center;justify-content:center;border:4px solid #fff;border-radius:13px;background:var(--ice);font-size:27px;box-shadow:0 4px 0 #b9d0e5;transform:rotate(4deg)}
 .player-tag{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;font-weight:900;background:#174A7Cdd;color:#ffffff;padding:4px 6px;border-radius:6px;top:calc(100% + 2px);max-width:90px;overflow:hidden;text-overflow:ellipsis}
 .racebottom{padding:9px 0 4px;flex-shrink:0}
 .qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
@@ -57,7 +55,7 @@ h1{font-size:clamp(34px,9vw,48px);line-height:.98;margin:8px 0 12px;font-weight:
 .modal{position:absolute;inset:0;background:#174A7Caa;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
 .modal.show{display:flex}.modalbox{width:100%;background:#E6F0FA;border:1px solid #b8cfe4;border-radius:22px;padding:22px;text-align:center}
 .modalbox h2{font-size:30px;margin:0 0 8px}.modalbox p{color:var(--muted);font-size:13px;margin:0 0 18px}
-@media (orientation:landscape){#rotate{display:flex}}
+@media (orientation:landscape){#rotate{display:flex}}\n@media(max-width:380px){#app{padding-left:10px;padding-right:10px}.panel{padding:12px}.primary{padding:14px 10px;font-size:14px}.hero{margin:6px 0 10px}}\n@media(max-height:650px){#setup{overflow-y:auto;padding-bottom:10px;overscroll-behavior:contain}.top{padding:7px 2px}.hero{margin:2px 0 8px}h1{font-size:30px}.panel{padding:10px;margin-bottom:7px}.primary{margin-bottom:6px}}
 @media(max-height:720px){.top{padding-top:8px}.hero{margin:4px 0 10px}h1{font-size:34px}.panel{padding:12px;margin-bottom:8px}.racebottom{padding-top:5px}.answer{min-height:42px;padding:10px 6px}}
 </style>
 </head>
@@ -68,7 +66,7 @@ h1{font-size:clamp(34px,9vw,48px);line-height:.98;margin:8px 0 12px;font-weight:
   <section class="screen active" id="setup">
     <div class="hero"><div class="eyebrow">Pikir cepat. Mendayung lebih cepat!</div><h1>SIAP,<br><em>DAYUNG!</em></h1><p class="sub">Jawab kuis, pacu perahu, dan jadilah juara di sungai paling seru.</p></div>
     <div class="panel">
-      <p class="label">Nama pemain</p><input class="input" id="playerName" maxlength="16" value="Pendayung" placeholder="Nama kamu">
+      
       <p class="label" style="margin-top:15px">Mode permainan</p>
       <div class="chips" id="modeChips"><button class="chip selected" data-mode="offline">🤖 Luring vs Bot</button><button class="chip" data-mode="online">🌐 Ruang Daring</button></div>
       <div id="roomFields" style="display:none;margin-top:12px"><input class="input" id="roomCode" maxlength="8" placeholder="Kode ruang (mis. BAD123)" style="text-transform:uppercase"><p class="note">Gunakan kode ruang yang sama dengan teman. Ruang akan terbuka saat pemain terhubung.</p></div>
@@ -78,7 +76,7 @@ h1{font-size:clamp(34px,9vw,48px);line-height:.98;margin:8px 0 12px;font-weight:
       <p class="label" style="margin-top:15px">Tingkat kesulitan</p><div class="chips" id="levels"><button class="chip selected" data-level="g1">SD kelas 1–3</button><button class="chip" data-level="g2">SD kelas 4–6</button><button class="chip" data-level="middle">SMP</button><button class="chip" data-level="high">SMA</button><button class="chip" data-level="uni">Universitas</button></div>
     </div>
     <div class="panel">
-      <p class="label">Pilih warna perahu <span id="colorName" style="float:right;color:var(--aqua)">Hijau Limau</span></p><div class="colors" id="colors"></div>
+      <p class="label">Foto pemain / stiker perahu</p><div class="photo-picker"><img id="photoPreview" class="photo-preview" alt="Pratinjau foto pemain"><label class="upload-btn" for="photoUpload">📷 Unggah foto</label><input class="photo-input" id="photoUpload" type="file" accept="image/*"><button class="secondary" id="clearPhoto" type="button">Gunakan avatar</button></div><p class="upload-help">Foto otomatis dipotong persegi dan diperkecil menjadi 96 × 96 piksel agar ringan. Foto ditampilkan dengan bingkai putih seperti stiker.</p><p class="label" style="margin-top:14px">Kesulitan lawan bot</p><div class="chips" id="botDifficulty"><button class="chip" data-difficulty="easy">Santai</button><button class="chip selected" data-difficulty="normal">Sedang</button><button class="chip" data-difficulty="hard">Tangguh</button></div><p class="upload-help">Pengaturan ini menentukan kemampuan bot. Di ruang daring, hanya pembuat ruang (host) yang mengatur kesulitan.</p>
     </div>
     <button class="primary" id="startBtn">MULAI BALAPAN 🚀</button><p class="note">Mode luring dapat dimainkan tanpa akun. Mode daring memerlukan Supabase Realtime yang dikonfigurasi di bagian skrip.</p>
   </section>
@@ -105,12 +103,6 @@ const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
 const supabaseReady = window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_KEY.includes("YOUR_");
 const sb = supabaseReady ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
 
-const PALETTE=[
- ["Hijau Limau","#d8ff55"],["Merah Muda","#ff4fa3"],["Biru Langit","#55e7ff"],["Anggur","#9b6bff"],["Jeruk","#ff9238"],
- ["Ceri","#ff435d"],["Mint","#55e6a5"],["Samudra","#267cff"],["Kuning Cerah","#ffd43b"],["Koral","#ff6f61"],
- ["Lavender","#c4a7ff"],["Aqua","#00d4c7"],["Biru Elektrik","#4169ff"],["Magenta","#e843d8"],["Persik","#ffbd9b"],
- ["Zamrud","#00a878"],["Biru Es","#b9f4ff"],["Rubi","#bd174f"],["Emas","#e3a500"],["Perak","#c9d0df"]
-];
 const BANK={
  math:{
  g1:[["2 + 3 = ?",["5","4","6","3"],0],["10 - 4 = ?",["6","5","7","4"],0],["3 × 2 = ?",["6","5","8","4"],0],["Bentuk dengan 3 sisi?",["Segitiga","Persegi","Lingkaran","Oval"],0]],
@@ -120,7 +112,7 @@ const BANK={
  uni:[["Turunan x³ terhadap x?",["3x²","x²","3x","x³"],0],["Integral 2x dx?",["x² + C","2x² + C","x + C","x³ + C"],0],["Determinan [[1,2],[3,4]]?",["−2","2","10","−10"],0],["Limit (sin x)/x saat x→0?",["1","0","∞","Tidak ada"],0]]
  },
  english:{
- g1:[["What is the plural of 'cat'?",["Cats","Cates","Caties","Cat"],0],["What is the opposite of 'hot'?",["Cold","Warm","Big","Fast"],0],["Choose the correct article: ___ apple.",["An","A","Thee","At"],0],["What does 'Good morning' mean?",["Good morning","Good night","Thank you","Goodbye"],0]],
+ g1:[["What is the plural of 'cat'?",["Cats","Cates","Caties","Cat"],0],["What is the opposite of 'hot'?",["Cold","Warm","Big","Fast"],0],["Choose the correct article: ___ apple.",["An","A","Thee","At"],0],["What does “Good morning” mean?",["A morning greeting","A night greeting","A thank-you","A farewell"],0]],
  g2:[["What is the past tense of 'go'?",["Went","Goed","Gone","Going"],0],["She ___ to school every day.",["Goes","Go","Going","Gone"],0],["Which word is a synonym of 'happy'?",["Glad","Angry","Sad","Tired"],0],["They ___ playing now.",["Are","Is","Am","Be"],0]],
  middle:[["Choose the correct sentence.",["He doesn't like tea.","He don't likes tea.","He doesn't likes tea.","He not like tea."],0],["What is the comparative form of 'good'?",["Better","Gooder","Best","More good"],0],["Choose the passive form of 'They make cars.'",["Cars are made.","Cars made.","Cars is made.","Cars are make."],0],["What does 'borrow' mean?",["To take and return something","To give something temporarily","To buy something","To sell something"],0]],
  high:[["If I ___ you, I would study.",["Were","Was","Am","Be"],0],["Which word is closest in meaning to 'reluctant'?",["Unwilling","Excited","Certain","Quick"],0],["Choose the correct reported speech: He said, 'I am tired.'",["He said he was tired.","He said I am tired.","He says he tired.","He said he is tiring."],0],["What is an idiom?",["A phrase with a figurative meaning","A spelling rule","A verb tense","A type of noun"],0]],
@@ -150,7 +142,7 @@ const BANK={
 };
 const levelLabels={g1:"SD kelas 1–3",g2:"SD kelas 4–6",middle:"SMP",high:"SMA",uni:"Universitas"};
 const subjectLabels={mix:"CAMPURAN",math:"MATEMATIKA",english:"BAHASA INGGRIS",islamic:"PENDIDIKAN AGAMA ISLAM",science:"IPA",general:"PENGETAHUAN UMUM"};
-let mode="offline",subject="mix",level="g1",colorIndex=0,players=[],myId="",channel=null,room="",questionNo=0,answered=false,finished=false,currentQuestion=null,botTimers=[];
+let mode="offline",subject="mix",level="g1",players=[],myId="",channel=null,room="",questionNo=0,answered=false,finished=false,currentQuestion=null,botTimers=[],playerPhoto="",opponentDifficulty="normal",isHost=true,questionDeck=[],deckSignature="";
 const $=id=>document.getElementById(id);
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
 function makeId(){return Math.random().toString(36).slice(2,9)}
@@ -159,20 +151,27 @@ function selectChip(container,attr,val){$(container).querySelectorAll(".chip").f
 $("modeChips").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;mode=b.dataset.mode;selectChip("modeChips","mode",mode);$("roomFields").style.display=mode==="online"?"block":"none";$("statusPill").textContent=mode==="online"?"RUANG DARING":"KUIS • BALAPAN"});
 $("subjects").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;subject=b.dataset.sub;selectChip("subjects","sub",subject)});
 $("levels").addEventListener("click",e=>{const b=e.target.closest("[data-level]");if(!b)return;level=b.dataset.level;selectChip("levels","level",level)});
-PALETTE.forEach(([name,color],i)=>{const b=document.createElement("button");b.className="swatch"+(i===0?" selected":"");b.style.background=color;b.title=name;b.setAttribute("aria-label",name);b.onclick=()=>{colorIndex=i;$("colors").querySelectorAll(".swatch").forEach((x,j)=>x.classList.toggle("selected",j===i));$("colorName").textContent=name};$("colors").appendChild(b)});
+const DEFAULT_AVATARS=["🚣","🦆","🐸","🐬"];
+function makeDefaultPhoto(emoji){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="18" fill="#E6F0FA"/><text x="48" y="65" font-size="58" text-anchor="middle">${emoji}</text></svg>`)}
+playerPhoto=makeDefaultPhoto("🚣");$("photoPreview").src=playerPhoto;
+$("photoUpload").addEventListener("change",async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){alert("Pilih file gambar.");return}if(file.size>8*1024*1024){alert("Ukuran foto maksimal 8 MB. Foto akan diperkecil otomatis.");return}try{const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=data});const canvas=document.createElement("canvas");canvas.width=96;canvas.height=96;const ctx=canvas.getContext("2d");const side=Math.min(img.width,img.height),sx=(img.width-side)/2,sy=(img.height-side)/2;ctx.drawImage(img,sx,sy,side,side,0,0,96,96);playerPhoto=canvas.toDataURL("image/jpeg",.68);$("photoPreview").src=playerPhoto}catch(err){alert("Foto tidak dapat dibaca. Coba gambar lain.")}});
+$("clearPhoto").onclick=()=>{playerPhoto=makeDefaultPhoto("🚣");$("photoPreview").src=playerPhoto;$("photoUpload").value=""};
+$("botDifficulty").addEventListener("click",e=>{const b=e.target.closest("[data-difficulty]");if(!b||!isHost)return;opponentDifficulty=b.dataset.difficulty;selectChip("botDifficulty","difficulty",opponentDifficulty)});
+
 function questionPool(){let keys=subject==="mix"?Object.keys(BANK):[subject];let out=[];keys.forEach(k=>(BANK[k][level]||[]).forEach(q=>out.push({...q,subject:k})));return out}
-function nextQuestion(){let pool=questionPool();let q=pick(pool);currentQuestion={text:q[0],choices:q[1].slice(),correct:q[2],subject:q.subject};const correct=currentQuestion.choices[currentQuestion.correct];currentQuestion.choices.sort(()=>Math.random()-.5);currentQuestion.correct=currentQuestion.choices.indexOf(correct);answered=false;$("question").textContent=currentQuestion.text;$("qCategory").textContent=(subjectLabels[currentQuestion.subject]||"CAMPURAN")+" • "+levelLabels[level];$("qProgress").textContent="PERTANYAAN "+(++questionNo);$("answers").innerHTML="";currentQuestion.choices.forEach((a,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>answer(i,b);$("answers").appendChild(b)});$("feedback").textContent="";botTurn()}
-function boatSvg(color){return `<svg viewBox="0 0 44 58" aria-hidden="true"><path d="M22 2 C27 10 40 25 39 37 C38 49 30 55 22 56 C14 55 6 49 5 37 C4 25 17 10 22 2Z" fill="${color}" stroke="#ffffff" stroke-width="2"/><path d="M22 10 L22 47" stroke="#ffffffaa" stroke-width="2"/><path d="M11 31 L33 31" stroke="#101024aa" stroke-width="3"/><path d="M16 21 L28 21" stroke="#ffffff99" stroke-width="2"/></svg>`}
-function renderTrack(){const t=$("track");t.querySelectorAll(".lane,.boat").forEach(n=>n.remove());players.forEach((p,i)=>{const lane=document.createElement("div");lane.className="lane";lane.style.left=(i*25)+"%";t.appendChild(lane);const boat=document.createElement("div");boat.className="boat";boat.id="boat-"+p.id;boat.style.left=(i*25+12.5)+"%";boat.style.top=(92-p.progress*82)+"%";boat.innerHTML=boatSvg(p.color)+`<div class="player-tag">${esc(p.name)}</div>`;t.appendChild(boat)});$("onlineCount").textContent=mode==="online"?"🌐 RUANG "+room+" • "+players.length+"/4":"🤖 BALAPAN BOT • 4 PENDAYUNG"}
+function shuffled(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const conciseCorrect={"Preferensi hukum berdasar dalil yang lebih kuat":"Memilih dalil lebih kuat","Tidak mencapai derajat mutawatir":"Tidak mutawatir","Hanya diriwayatkan satu orang di semua tingkatan":"Riwayat terbatas","Menelusuri sumber dan jalur periwayatan":"Menelusuri sumber hadis","Kesepakatan mujtahid pada suatu masa":"Kesepakatan mujtahid","Probabilitas hasil setidaknya se-ekstrem data di bawah H0":"Hasil ekstrem jika H0 benar","Jumlah kemungkinan mikrostate/ketakteraturan":"Jumlah mikrostate","Keuntungan satu pihak setara kerugian pihak lain":"Untung satu pihak = rugi pihak lain","Penjelasan paling sederhana yang memadai":"Penjelasan sederhana yang memadai","Nilai barang/jasa akhir dalam ekonomi":"Nilai barang dan jasa akhir","To take and return something":"Take, then return","A phrase with a figurative meaning":"Figurative phrase"};
+function nextQuestion(){let pool=questionPool();const sig=subject+"|"+level+"|"+pool.length;if(sig!==deckSignature||!questionDeck.length){deckSignature=sig;questionDeck=shuffled(pool)}let q=questionDeck.pop();currentQuestion={text:q[0],choices:q[1].slice(),correct:q[2],subject:q.subject};let correct=currentQuestion.choices[currentQuestion.correct];if(conciseCorrect[correct])currentQuestion.choices[currentQuestion.correct]=conciseCorrect[correct];correct=currentQuestion.choices[currentQuestion.correct];currentQuestion.choices=shuffled(currentQuestion.choices);currentQuestion.correct=currentQuestion.choices.indexOf(correct);answered=false;$("question").textContent=currentQuestion.text;$("qCategory").textContent=(subjectLabels[currentQuestion.subject]||"CAMPURAN")+" • "+levelLabels[level];$("qProgress").textContent="PERTANYAAN "+(++questionNo);$("answers").innerHTML="";currentQuestion.choices.forEach((a,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>answer(i,b);$("answers").appendChild(b)});$("feedback").textContent="";botTurn()}
+function renderTrack(){const t=$("track");t.querySelectorAll(".lane,.boat").forEach(n=>n.remove());players.forEach((p,i)=>{const lane=document.createElement("div");lane.className="lane";lane.style.left=(i*25)+"%";t.appendChild(lane);const boat=document.createElement("div");boat.className="boat";boat.id="boat-"+p.id;boat.style.left=(i*25+12.5)+"%";boat.style.top=(92-p.progress*82)+"%";boat.innerHTML=(p.photo?`<img class="sticker" src="${p.photo}" alt="Foto pemain">`:`<div class="bot-sticker">${p.avatar||"🚣"}</div>`);t.appendChild(boat)});$("onlineCount").textContent=mode==="online"?"🌐 RUANG "+room+" • "+players.length+"/4":"🤖 BALAPAN BOT • 4 PENDAYUNG"}
 function updateBoats(){players.forEach(p=>{const el=$("boat-"+p.id);if(el)el.style.top=(92-p.progress*82)+"%"});if(mode==="online"&&channel)sendState()}
 function answer(index,button){if(answered||finished)return;answered=true;$("answers").querySelectorAll("button").forEach(b=>b.disabled=true);if(index===currentQuestion.correct){$("feedback").textContent="BENAR! PERAHU MELAJU ⚡";$("feedback").style.color="var(--lime)";const p=players.find(x=>x.id===myId);if(p){p.progress=Math.min(1,p.progress+.075);updateBoats();if(p.progress>=1)endGame(p)}}else{$("feedback").textContent="SALAH! PERAHU TETAP";$("feedback").style.color="var(--pink)"}if(mode==="online")sendState();setTimeout(()=>{if(!finished)nextQuestion()},850)}
 function botTurn(){botTimers.forEach(clearTimeout);botTimers=[];if(mode!=="offline")return;players.filter(p=>p.bot).forEach(p=>{const delay=1200+Math.random()*2500;botTimers.push(setTimeout(()=>{if(finished)return;const correct=Math.random()<p.skill;if(correct){p.progress=Math.min(1,p.progress+.045+Math.random()*.055);updateBoats();if(p.progress>=1)endGame(p)}},delay))})}
 function endGame(p){if(finished)return;finished=true;botTimers.forEach(clearTimeout);$("winnerTitle").textContent=p.id===myId?"KAMU MENANG!":"🏆 "+p.name+" MENANG!";$("winnerText").textContent=p.id===myId?"Dayungan legendaris! Kamu berhasil menjadi juara.":"Balapan selesai! Coba lagi dan rebut mahkota juara."; $("resultModal").classList.add("show")}
 function beginQuestionLoop(){nextQuestion()}
 async function startGame(){
- myId=makeId();const name=($("playerName").value.trim()||"Rower").slice(0,16);room=($("roomCode").value.trim().toUpperCase()||Math.random().toString(36).slice(2,8).toUpperCase());
- players=[{id:myId,name,color:PALETTE[colorIndex][1],progress:0,bot:false,skill:1}];
- if(mode==="offline"){for(let i=1;i<4;i++)players.push({id:"bot"+i,name:["Bot Ciprat","Bebek Turbo","Gelombang.exe"][i-1],color:PALETTE[(colorIndex+i*5)%20][1],progress:0,bot:true,skill:.55+i*.08})}
+ myId=makeId();questionDeck=[];deckSignature="";const name="Pemain";room=($("roomCode").value.trim().toUpperCase()||Math.random().toString(36).slice(2,8).toUpperCase());
+ players=[{id:myId,name,photo:playerPhoto,progress:0,bot:false,skill:1,host:isHost}];
+ if(mode==="offline"){for(let i=1;i<4;i++)players.push({id:"bot"+i,name:["Bot Ciprat","Bebek Turbo","Gelombang.exe"][i-1],avatar:DEFAULT_AVATARS[i],progress:0,bot:true,skill:opponentDifficulty==="easy"?.42+i*.05:opponentDifficulty==="hard"?.82+i*.05:.62+i*.05})}
  else{
    if(!sb){alert("Supabase belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_KEY di script, atau pilih Offline.");return}
    $("startBtn").disabled=true;$("startBtn").textContent="MENGHUBUNGKAN…";
@@ -181,16 +180,16 @@ async function startGame(){
  $("setup").classList.remove("active");$("game").classList.add("active");$("statusPill").textContent=mode==="online"?"LANGSUNG • DARING":"LURING • BOT";$("raceTitle").textContent=mode==="online"?"RUANG "+room:"BALAP SUNGAI";renderTrack();beginQuestionLoop();if(mode==="online")sendState();
 }
 $("startBtn").onclick=startGame;
-function sendState(){if(!channel)return;const me=players.find(p=>p.id===myId);channel.send({type:"broadcast",event:"state",payload:{id:myId,name:me?.name,color:me?.color,progress:me?.progress||0,room,subject,level}})}
+function sendState(){if(!channel)return;const me=players.find(p=>p.id===myId);channel.send({type:"broadcast",event:"state",payload:{id:myId,name:me?.name,photo:me?.photo,progress:me?.progress||0,room,subject,level,host:isHost,difficulty:opponentDifficulty}})}
 async function connectRoom(name){
  room=room.replace(/[^A-Z0-9]/g,"").slice(0,8)||"ROW"+Math.random().toString(36).slice(2,5).toUpperCase();
  channel=sb.channel("rowrush-"+room,{config:{broadcast:{self:false},presence:{key:myId}}});
- channel.on("broadcast",{event:"state"},({payload})=>{if(!payload||payload.id===myId)return;let p=players.find(x=>x.id===payload.id);if(!p){if(players.length>=4)return;p={id:payload.id,name:payload.name,color:payload.color,progress:payload.progress||0,bot:false};players.push(p)}else{p.progress=payload.progress;p.name=payload.name;p.color=payload.color}renderTrack();if(p.progress>=1)endGame(p)});
+ channel.on("broadcast",{event:"state"},({payload})=>{if(!payload||payload.id===myId)return;let p=players.find(x=>x.id===payload.id);if(!p){if(players.length>=4)return;p={id:payload.id,name:payload.name,photo:payload.photo,progress:payload.progress||0,bot:false,host:!!payload.host};players.push(p)}else{p.progress=payload.progress;p.name=payload.name;p.photo=payload.photo;p.host=!!payload.host;if(p.host&&payload.difficulty){opponentDifficulty=payload.difficulty;selectChip("botDifficulty","difficulty",opponentDifficulty)}}renderTrack();if(p.progress>=1)endGame(p)});
  channel.on("presence",{event:"sync"},()=>{const pres=channel.presenceState();Object.values(pres).flat().forEach(presence=>{if(presence.id===myId)return;if(!players.some(p=>p.id===presence.id)&&players.length<4)players.push({...presence,progress:0,bot:false})});renderTrack()});
- await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(new Error("Connection timeout")),10000);channel.subscribe(async status=>{if(status==="SUBSCRIBED"){clearTimeout(timeout);await channel.track({id:myId,name,color:PALETTE[colorIndex][1],progress:0});resolve()}if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){clearTimeout(timeout);reject(new Error(status))}})});
+ await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(new Error("Connection timeout")),10000);channel.subscribe(async status=>{if(status==="SUBSCRIBED"){clearTimeout(timeout);const existing=Object.values(channel.presenceState()).flat();isHost=existing.length===0;if(!isHost){$("botDifficulty").querySelectorAll("button").forEach(b=>b.disabled=true)}await channel.track({id:myId,name,photo:playerPhoto,progress:0,host:isHost,difficulty:opponentDifficulty});resolve()}if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){clearTimeout(timeout);reject(new Error(status))}})});
 }
 $("leaveBtn").onclick=()=>{finished=true;botTimers.forEach(clearTimeout);if(channel){sb.removeChannel(channel);channel=null}$("game").classList.remove("active");$("setup").classList.add("active");$("resultModal").classList.remove("show");$("startBtn").disabled=false;$("startBtn").textContent="MULAI BALAPAN 🚀"};
-$("againBtn").onclick=()=>{if(channel){sb.removeChannel(channel);channel=null}$("resultModal").classList.remove("show");$("game").classList.remove("active");$("setup").classList.add("active");$("startBtn").disabled=false;$("startBtn").textContent="MULAI BALAPAN 🚀";finished=false;questionNo=0};
+$("againBtn").onclick=()=>{if(channel){sb.removeChannel(channel);channel=null}$("resultModal").classList.remove("show");$("game").classList.remove("active");$("setup").classList.add("active");$("startBtn").disabled=false;$("startBtn").textContent="MULAI BALAPAN 🚀";finished=false;questionNo=0;questionDeck=[];deckSignature=""};
 $("homeBtn").onclick=$("leaveBtn").onclick;
 </script>
 </body>
