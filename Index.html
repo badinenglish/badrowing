@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#E6F0FA">
-<title>ROW RUSH — Quiz Race</title>
+<title>Bad Rowing — Balap Kuis</title>
 <style>
-:root{--ice:#E6F0FA;--ocean:#174A7C;--aqua:#2FD3A0;--bg:var(--ice);--panel:#ffffff;--panel2:#d5e5f5;--text:var(--ocean);--muted:#587b9b;--lime:var(--aqua);--pink:#c64d6d;--cyan:var(--aqua);--radius:20px}
+:root{--ice:#E6F0FA;--ocean:#174A7C;--aqua:#2FD3A0;--bg:var(--ice);--panel:var(--ocean);--panel2:var(--ice);--text:var(--ocean);--muted:#587b9b;--lime:var(--aqua);--pink:#c64d6d;--cyan:var(--aqua);--radius:20px}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;touch-action:manipulation}
 body{background:radial-gradient(ellipse at 50% -10%,#c4dced 0,transparent 55%),var(--bg)}
 button,input,select{font:inherit}button{border:0;cursor:pointer;color:var(--ocean);font-weight:800}
@@ -18,21 +18,21 @@ button,input,select{font:inherit}button{border:0;cursor:pointer;color:var(--ocea
 .hero{margin:12px 0 18px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--cyan);text-transform:uppercase}
 h1{font-size:clamp(34px,9vw,48px);line-height:.98;margin:8px 0 12px;font-weight:1000;letter-spacing:-1.5px}h1 em{font-style:normal;color:var(--aqua)}
 .sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
-.panel{background:linear-gradient(145deg,#ffffff,#dceaf7);border:1px solid #bfd4e8;border-radius:var(--radius);padding:16px;margin-bottom:12px}
-.label{font-size:11px;font-weight:900;letter-spacing:1.1px;color:var(--muted);text-transform:uppercase;margin:0 0 9px}
+.panel{background:var(--ocean);color:var(--ice);border:1px solid var(--ocean);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.label{font-size:11px;font-weight:900;letter-spacing:1.1px;color:var(--ice);text-transform:uppercase;margin:0 0 9px}
 .input{width:100%;background:#f7fbff;border:1px solid #b9d0e5;color:var(--ocean);border-radius:13px;padding:13px 14px;outline:none}
 .input:focus{border-color:var(--cyan)}
 .row{display:flex;gap:9px}.row>*{flex:1;min-width:0}
 .chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{background:#d9e8f6;border:1px solid #b5cde3;padding:9px 11px;border-radius:12px;font-size:12px;font-weight:800;color:var(--ocean)}
+.chip{background:var(--ice);border:1px solid var(--ice);padding:9px 11px;border-radius:12px;font-size:12px;font-weight:800;color:var(--ocean)}
 .chip.selected{background:var(--aqua);color:var(--ocean);border-color:var(--aqua)}
 .colors{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
 .swatch{width:100%;aspect-ratio:1;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 1px #ffffff55}
 .swatch.selected{border-color:white;outline:2px solid var(--aqua);outline-offset:2px}
 .primary{width:100%;background:var(--aqua);color:var(--ocean);padding:16px;border-radius:16px;font-size:15px;box-shadow:0 5px 0 #1da77c;transition:transform .12s}
 .primary:active{transform:translateY(3px);box-shadow:0 2px 0 #1da77c}
-.secondary{background:#d5e5f5;border:1px solid #a9c5df;color:var(--ocean);padding:12px 14px;border-radius:14px;font-size:13px}
-.note{font-size:11px;color:var(--muted);line-height:1.45;margin:10px 2px}
+.secondary{background:var(--ocean);border:1px solid var(--ocean);color:var(--ice);padding:12px 14px;border-radius:14px;font-size:13px}
+.note{font-size:11px;color:var(--ice);line-height:1.45;margin:10px 2px}
 #race{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 .racehead{display:flex;justify-content:space-between;align-items:center;margin:2px 0 8px;gap:8px}
 .racehead strong{font-size:13px}.racehead small{color:var(--muted);font-size:11px}
@@ -62,39 +62,39 @@ h1{font-size:clamp(34px,9vw,48px);line-height:.98;margin:8px 0 12px;font-weight:
 </style>
 </head>
 <body>
-<div id="rotate">📱<br><br>ROW RUSH dimainkan dalam mode portrait.<br><br>Putar perangkatmu kembali ke posisi tegak!</div>
+<div id="rotate">📱<br><br>BAD ROWING dimainkan dalam mode potret.<br><br>Putar perangkatmu kembali ke posisi tegak!</div>
 <div id="app">
-  <div class="top"><div class="brand">ROW<span>RUSH</span> ⚡</div><div class="pill" id="statusPill">QUIZ • RACE</div></div>
+  <div class="top"><div class="brand">BAD <span>ROWING</span> ⚡</div><div class="pill" id="statusPill">KUIS • BALAPAN</div></div>
   <section class="screen active" id="setup">
-    <div class="hero"><div class="eyebrow">Think fast. Row faster.</div><h1>READY,<br><em>SET, ROW!</em></h1><p class="sub">Jawab kuis, pacu perahu, dan jadi juara di sungai paling seru.</p></div>
+    <div class="hero"><div class="eyebrow">Pikir cepat. Mendayung lebih cepat!</div><h1>SIAP,<br><em>DAYUNG!</em></h1><p class="sub">Jawab kuis, pacu perahu, dan jadilah juara di sungai paling seru.</p></div>
     <div class="panel">
-      <p class="label">Nama pemain</p><input class="input" id="playerName" maxlength="16" value="Rower" placeholder="Nama kamu">
+      <p class="label">Nama pemain</p><input class="input" id="playerName" maxlength="16" value="Pendayung" placeholder="Nama kamu">
       <p class="label" style="margin-top:15px">Mode permainan</p>
-      <div class="chips" id="modeChips"><button class="chip selected" data-mode="offline">🤖 Offline vs Bots</button><button class="chip" data-mode="online">🌐 Online Room</button></div>
-      <div id="roomFields" style="display:none;margin-top:12px"><input class="input" id="roomCode" maxlength="8" placeholder="Kode room (mis. ROW123)" style="text-transform:uppercase"><p class="note">Isi kode room yang sama dengan teman. Room akan terbuka saat pemain terhubung.</p></div>
+      <div class="chips" id="modeChips"><button class="chip selected" data-mode="offline">🤖 Luring vs Bot</button><button class="chip" data-mode="online">🌐 Ruang Daring</button></div>
+      <div id="roomFields" style="display:none;margin-top:12px"><input class="input" id="roomCode" maxlength="8" placeholder="Kode ruang (mis. BAD123)" style="text-transform:uppercase"><p class="note">Gunakan kode ruang yang sama dengan teman. Ruang akan terbuka saat pemain terhubung.</p></div>
     </div>
     <div class="panel">
-      <p class="label">Subject</p><div class="chips" id="subjects"><button class="chip selected" data-sub="mix">🎲 Mix</button><button class="chip" data-sub="math">➗ Math</button><button class="chip" data-sub="english">🔤 English</button><button class="chip" data-sub="islamic">🌙 Islamic Studies</button><button class="chip" data-sub="science">🧪 Science</button><button class="chip" data-sub="general">🌍 General</button></div>
-      <p class="label" style="margin-top:15px">Difficulty</p><div class="chips" id="levels"><button class="chip selected" data-level="g1">SD 1–3</button><button class="chip" data-level="g2">SD 4–6</button><button class="chip" data-level="middle">SMP</button><button class="chip" data-level="high">SMA</button><button class="chip" data-level="uni">University</button></div>
+      <p class="label">Mata pelajaran</p><div class="chips" id="subjects"><button class="chip selected" data-sub="mix">🎲 Campuran</button><button class="chip" data-sub="math">➗ Matematika</button><button class="chip" data-sub="english">🔤 Bahasa Inggris</button><button class="chip" data-sub="islamic">🌙 Pendidikan Agama Islam</button><button class="chip" data-sub="science">🧪 IPA</button><button class="chip" data-sub="general">🌍 Pengetahuan Umum</button></div>
+      <p class="label" style="margin-top:15px">Tingkat kesulitan</p><div class="chips" id="levels"><button class="chip selected" data-level="g1">SD kelas 1–3</button><button class="chip" data-level="g2">SD kelas 4–6</button><button class="chip" data-level="middle">SMP</button><button class="chip" data-level="high">SMA</button><button class="chip" data-level="uni">Universitas</button></div>
     </div>
     <div class="panel">
-      <p class="label">Pilih warna perahu <span id="colorName" style="float:right;color:var(--aqua)">Lime Pop</span></p><div class="colors" id="colors"></div>
+      <p class="label">Pilih warna perahu <span id="colorName" style="float:right;color:var(--aqua)">Hijau Limau</span></p><div class="colors" id="colors"></div>
     </div>
-    <button class="primary" id="startBtn">START RACE 🚀</button><p class="note">Offline bisa dimainkan tanpa akun. Online membutuhkan Supabase Realtime yang dikonfigurasi di bagian script.</p>
+    <button class="primary" id="startBtn">MULAI BALAPAN 🚀</button><p class="note">Mode luring dapat dimainkan tanpa akun. Mode daring memerlukan Supabase Realtime yang dikonfigurasi di bagian skrip.</p>
   </section>
   <section class="screen" id="game">
     <div id="race">
-      <div class="racehead"><strong id="raceTitle">RIVER RACE</strong><small id="raceMeta">4 ROWERS • FIRST TO FINISH</small></div>
-      <div class="track" id="track"><div class="finish"></div><div class="finishlabel">FINISH</div></div>
+      <div class="racehead"><strong id="raceTitle">BALAP SUNGAI</strong><small id="raceMeta">4 PENDAYUNG • SIAPA CEPAT DIA MENANG</small></div>
+      <div class="track" id="track"><div class="finish"></div><div class="finishlabel">GARIS AKHIR</div></div>
       <div class="racebottom">
-        <div class="qmeta"><span id="qCategory">MIX • SD 1–3</span><span id="qProgress">QUESTION 1</span></div>
-        <p class="question" id="question">Loading question...</p>
+        <div class="qmeta"><span id="qCategory">CAMPURAN • SD kelas 1–3</span><span id="qProgress">PERTANYAAN 1</span></div>
+        <p class="question" id="question">Memuat pertanyaan...</p>
         <div class="answers" id="answers"></div><div class="feedback" id="feedback"></div>
       </div>
-      <div class="gamefooter"><span id="onlineCount">BOT RACE</span><button class="secondary" id="leaveBtn">QUIT ✕</button></div>
+      <div class="gamefooter"><span id="onlineCount">BALAPAN BOT</span><button class="secondary" id="leaveBtn">KELUAR ✕</button></div>
     </div>
   </section>
-  <div class="modal" id="resultModal"><div class="modalbox"><div style="font-size:40px">🏆</div><h2 id="winnerTitle">YOU WIN!</h2><p id="winnerText">Nice rowing!</p><button class="primary" id="againBtn">PLAY AGAIN</button><button class="secondary" id="homeBtn" style="margin-top:10px;width:100%">BACK TO LOBBY</button></div></div>
+  <div class="modal" id="resultModal"><div class="modalbox"><div style="font-size:40px">🏆</div><h2 id="winnerTitle">KAMU MENANG!</h2><p id="winnerText">Hebat, dayunganmu keren!</p><button class="primary" id="againBtn">MAIN LAGI</button><button class="secondary" id="homeBtn" style="margin-top:10px;width:100%">KEMBALI KE LOBI</button></div></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -106,10 +106,10 @@ const supabaseReady = window.supabase && SUPABASE_URL.startsWith("https://") && 
 const sb = supabaseReady ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY) : null;
 
 const PALETTE=[
- ["Lime Pop","#d8ff55"],["Bubblegum","#ff4fa3"],["Sky Rush","#55e7ff"],["Grape","#9b6bff"],["Tangerine","#ff9238"],
- ["Cherry","#ff435d"],["Mint","#55e6a5"],["Ocean","#267cff"],["Sunshine","#ffd43b"],["Hot Coral","#ff6f61"],
- ["Lavender","#c4a7ff"],["Aqua","#00d4c7"],["Electric Blue","#4169ff"],["Magenta","#e843d8"],["Peach","#ffbd9b"],
- ["Emerald","#00a878"],["Ice","#b9f4ff"],["Ruby","#bd174f"],["Gold","#e3a500"],["Silver","#c9d0df"]
+ ["Hijau Limau","#d8ff55"],["Merah Muda","#ff4fa3"],["Biru Langit","#55e7ff"],["Anggur","#9b6bff"],["Jeruk","#ff9238"],
+ ["Ceri","#ff435d"],["Mint","#55e6a5"],["Samudra","#267cff"],["Kuning Cerah","#ffd43b"],["Koral","#ff6f61"],
+ ["Lavender","#c4a7ff"],["Aqua","#00d4c7"],["Biru Elektrik","#4169ff"],["Magenta","#e843d8"],["Persik","#ffbd9b"],
+ ["Zamrud","#00a878"],["Biru Es","#b9f4ff"],["Rubi","#bd174f"],["Emas","#e3a500"],["Perak","#c9d0df"]
 ];
 const BANK={
  math:{
@@ -120,11 +120,11 @@ const BANK={
  uni:[["Turunan x³ terhadap x?",["3x²","x²","3x","x³"],0],["Integral 2x dx?",["x² + C","2x² + C","x + C","x³ + C"],0],["Determinan [[1,2],[3,4]]?",["−2","2","10","−10"],0],["Limit (sin x)/x saat x→0?",["1","0","∞","Tidak ada"],0]]
  },
  english:{
- g1:[["What is the plural of 'cat'?",["Cats","Cates","Caties","Cat"],0],["Opposite of 'hot'?",["Cold","Warm","Big","Fast"],0],["Choose the correct article: ___ apple",["An","A","Thee","At"],0],["'Good morning' means…",["Selamat pagi","Selamat malam","Terima kasih","Sampai jumpa"],0]],
- g2:[["Past tense of 'go'?",["Went","Goed","Gone","Going"],0],["She ___ to school every day.",["Goes","Go","Going","Gone"],0],["Synonym of 'happy'?",["Glad","Angry","Sad","Tired"],0],["They ___ playing now.",["Are","Is","Am","Be"],0]],
- middle:[["Choose the correct sentence.",["He doesn't like tea.","He don't likes tea.","He doesn't likes tea.","He not like tea."],0],["Comparative of 'good'?",["Better","Gooder","Best","More good"],0],["Passive: 'They make cars.'",["Cars are made.","Cars made.","Cars is made.","Cars are make."],0],["Meaning of 'borrow'?",["Meminjam","Meminjamkan","Membeli","Menjual"],0]],
- high:[["If I ___ you, I'd study.",["were","was","am","be"],0],["Synonym of 'reluctant'?",["Unwilling","Excited","Certain","Quick"],0],["Choose the correct reported speech: He said, 'I am tired.'",["He said he was tired.","He said I am tired.","He says he tired.","He said he is tiring."],0],["What is an idiom?",["A phrase with figurative meaning","A spelling rule","A verb tense","A type of noun"],0]],
- uni:[["Which is a defining feature of a metaphor?",["An implied comparison","Uses 'like' or 'as'","A literal statement","A rhyme scheme"],0],["In linguistics, a phoneme is…",["A contrastive sound unit","A written letter","A sentence type","A word origin"],0],["What does 'pragmatics' study?",["Language in context","Word spelling","Sound production only","Sentence diagramming"],0],["A thesis statement primarily…",["States the central argument","Lists references","Defines every term","Summarizes a conclusion only"],0]]
+ g1:[["What is the plural of 'cat'?",["Cats","Cates","Caties","Cat"],0],["What is the opposite of 'hot'?",["Cold","Warm","Big","Fast"],0],["Choose the correct article: ___ apple.",["An","A","Thee","At"],0],["What does 'Good morning' mean?",["Good morning","Good night","Thank you","Goodbye"],0]],
+ g2:[["What is the past tense of 'go'?",["Went","Goed","Gone","Going"],0],["She ___ to school every day.",["Goes","Go","Going","Gone"],0],["Which word is a synonym of 'happy'?",["Glad","Angry","Sad","Tired"],0],["They ___ playing now.",["Are","Is","Am","Be"],0]],
+ middle:[["Choose the correct sentence.",["He doesn't like tea.","He don't likes tea.","He doesn't likes tea.","He not like tea."],0],["What is the comparative form of 'good'?",["Better","Gooder","Best","More good"],0],["Choose the passive form of 'They make cars.'",["Cars are made.","Cars made.","Cars is made.","Cars are make."],0],["What does 'borrow' mean?",["To take and return something","To give something temporarily","To buy something","To sell something"],0]],
+ high:[["If I ___ you, I would study.",["Were","Was","Am","Be"],0],["Which word is closest in meaning to 'reluctant'?",["Unwilling","Excited","Certain","Quick"],0],["Choose the correct reported speech: He said, 'I am tired.'",["He said he was tired.","He said I am tired.","He says he tired.","He said he is tiring."],0],["What is an idiom?",["A phrase with a figurative meaning","A spelling rule","A verb tense","A type of noun"],0]],
+ uni:[["What is a defining feature of a metaphor?",["An implied comparison","A comparison using 'like' or 'as'","A literal statement","A rhyme scheme"],0],["In linguistics, what is a phoneme?",["A contrastive sound unit","A written letter","A sentence type","A word origin"],0],["What does pragmatics study?",["Language in context","Word spelling","Sound production only","Sentence diagramming"],0],["What is the primary purpose of a thesis statement?",["To state the central argument","To list references","To define every term","To summarize only the conclusion"],0]]
  },
  islamic:{
  g1:[["Jumlah rukun Islam ada…",["5","4","6","7"],0],["Kitab suci umat Islam adalah…",["Al-Qur'an","Injil","Taurat","Zabur"],0],["Salat Subuh terdiri dari…",["2 rakaat","3 rakaat","4 rakaat","1 rakaat"],0],["Kiblat umat Islam mengarah ke…",["Ka'bah","Madinah","Gunung Uhud","Masjid Nabawi"],0]],
@@ -148,37 +148,37 @@ const BANK={
  uni:[["Teori permainan zero-sum berarti…",["Keuntungan satu pihak setara kerugian pihak lain","Semua pihak selalu untung","Tidak ada strategi","Hasil selalu seri"],0],["Korelasi tidak selalu berarti…",["Kausalitas","Hubungan","Variasi","Asosiasi"],0],["Prinsip Occam's razor memilih…",["Penjelasan paling sederhana yang memadai","Teori paling rumit","Hipotesis terbanyak","Data paling sedikit"],0],["GDP mengukur…",["Nilai barang/jasa akhir dalam ekonomi","Jumlah penduduk","Tingkat inflasi saja","Cadangan devisa saja"],0]]
  }
 };
-const levelLabels={g1:"SD 1–3",g2:"SD 4–6",middle:"SMP",high:"SMA",uni:"University"};
-const subjectLabels={mix:"MIX",math:"MATHEMATICS",english:"ENGLISH",islamic:"ISLAMIC STUDIES",science:"SCIENCE",general:"GENERAL"};
+const levelLabels={g1:"SD kelas 1–3",g2:"SD kelas 4–6",middle:"SMP",high:"SMA",uni:"Universitas"};
+const subjectLabels={mix:"CAMPURAN",math:"MATEMATIKA",english:"BAHASA INGGRIS",islamic:"PENDIDIKAN AGAMA ISLAM",science:"IPA",general:"PENGETAHUAN UMUM"};
 let mode="offline",subject="mix",level="g1",colorIndex=0,players=[],myId="",channel=null,room="",questionNo=0,answered=false,finished=false,currentQuestion=null,botTimers=[];
 const $=id=>document.getElementById(id);
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
 function makeId(){return Math.random().toString(36).slice(2,9)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function selectChip(container,attr,val){$(container).querySelectorAll(".chip").forEach(b=>b.classList.toggle("selected",b.dataset[attr]===val))}
-$("modeChips").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;mode=b.dataset.mode;selectChip("modeChips","mode",mode);$("roomFields").style.display=mode==="online"?"block":"none";$("statusPill").textContent=mode==="online"?"ONLINE ROOM":"QUIZ • RACE"});
+$("modeChips").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;mode=b.dataset.mode;selectChip("modeChips","mode",mode);$("roomFields").style.display=mode==="online"?"block":"none";$("statusPill").textContent=mode==="online"?"RUANG DARING":"KUIS • BALAPAN"});
 $("subjects").addEventListener("click",e=>{const b=e.target.closest("[data-sub]");if(!b)return;subject=b.dataset.sub;selectChip("subjects","sub",subject)});
 $("levels").addEventListener("click",e=>{const b=e.target.closest("[data-level]");if(!b)return;level=b.dataset.level;selectChip("levels","level",level)});
 PALETTE.forEach(([name,color],i)=>{const b=document.createElement("button");b.className="swatch"+(i===0?" selected":"");b.style.background=color;b.title=name;b.setAttribute("aria-label",name);b.onclick=()=>{colorIndex=i;$("colors").querySelectorAll(".swatch").forEach((x,j)=>x.classList.toggle("selected",j===i));$("colorName").textContent=name};$("colors").appendChild(b)});
 function questionPool(){let keys=subject==="mix"?Object.keys(BANK):[subject];let out=[];keys.forEach(k=>(BANK[k][level]||[]).forEach(q=>out.push({...q,subject:k})));return out}
-function nextQuestion(){let pool=questionPool();let q=pick(pool);currentQuestion={text:q[0],choices:q[1].slice(),correct:q[2],subject:q.subject};const correct=currentQuestion.choices[currentQuestion.correct];currentQuestion.choices.sort(()=>Math.random()-.5);currentQuestion.correct=currentQuestion.choices.indexOf(correct);answered=false;$("question").textContent=currentQuestion.text;$("qCategory").textContent=(subjectLabels[currentQuestion.subject]||"MIX")+" • "+levelLabels[level];$("qProgress").textContent="QUESTION "+(++questionNo);$("answers").innerHTML="";currentQuestion.choices.forEach((a,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>answer(i,b);$("answers").appendChild(b)});$("feedback").textContent="";botTurn()}
+function nextQuestion(){let pool=questionPool();let q=pick(pool);currentQuestion={text:q[0],choices:q[1].slice(),correct:q[2],subject:q.subject};const correct=currentQuestion.choices[currentQuestion.correct];currentQuestion.choices.sort(()=>Math.random()-.5);currentQuestion.correct=currentQuestion.choices.indexOf(correct);answered=false;$("question").textContent=currentQuestion.text;$("qCategory").textContent=(subjectLabels[currentQuestion.subject]||"CAMPURAN")+" • "+levelLabels[level];$("qProgress").textContent="PERTANYAAN "+(++questionNo);$("answers").innerHTML="";currentQuestion.choices.forEach((a,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>answer(i,b);$("answers").appendChild(b)});$("feedback").textContent="";botTurn()}
 function boatSvg(color){return `<svg viewBox="0 0 44 58" aria-hidden="true"><path d="M22 2 C27 10 40 25 39 37 C38 49 30 55 22 56 C14 55 6 49 5 37 C4 25 17 10 22 2Z" fill="${color}" stroke="#ffffff" stroke-width="2"/><path d="M22 10 L22 47" stroke="#ffffffaa" stroke-width="2"/><path d="M11 31 L33 31" stroke="#101024aa" stroke-width="3"/><path d="M16 21 L28 21" stroke="#ffffff99" stroke-width="2"/></svg>`}
-function renderTrack(){const t=$("track");t.querySelectorAll(".lane,.boat").forEach(n=>n.remove());players.forEach((p,i)=>{const lane=document.createElement("div");lane.className="lane";lane.style.left=(i*25)+"%";t.appendChild(lane);const boat=document.createElement("div");boat.className="boat";boat.id="boat-"+p.id;boat.style.left=(i*25+12.5)+"%";boat.style.top=(92-p.progress*82)+"%";boat.innerHTML=boatSvg(p.color)+`<div class="player-tag">${esc(p.name)}</div>`;t.appendChild(boat)});$("onlineCount").textContent=mode==="online"?"🌐 ROOM "+room+" • "+players.length+"/4":"🤖 BOT RACE • 4 ROWERS"}
+function renderTrack(){const t=$("track");t.querySelectorAll(".lane,.boat").forEach(n=>n.remove());players.forEach((p,i)=>{const lane=document.createElement("div");lane.className="lane";lane.style.left=(i*25)+"%";t.appendChild(lane);const boat=document.createElement("div");boat.className="boat";boat.id="boat-"+p.id;boat.style.left=(i*25+12.5)+"%";boat.style.top=(92-p.progress*82)+"%";boat.innerHTML=boatSvg(p.color)+`<div class="player-tag">${esc(p.name)}</div>`;t.appendChild(boat)});$("onlineCount").textContent=mode==="online"?"🌐 RUANG "+room+" • "+players.length+"/4":"🤖 BALAPAN BOT • 4 PENDAYUNG"}
 function updateBoats(){players.forEach(p=>{const el=$("boat-"+p.id);if(el)el.style.top=(92-p.progress*82)+"%"});if(mode==="online"&&channel)sendState()}
-function answer(index,button){if(answered||finished)return;answered=true;$("answers").querySelectorAll("button").forEach(b=>b.disabled=true);if(index===currentQuestion.correct){$("feedback").textContent="CORRECT! + ROW POWER ⚡";$("feedback").style.color="var(--lime)";const p=players.find(x=>x.id===myId);if(p){p.progress=Math.min(1,p.progress+.075);updateBoats();if(p.progress>=1)endGame(p)}}else{$("feedback").textContent="OOPS! BOAT STAYS PUT";$("feedback").style.color="var(--pink)"}if(mode==="online")sendState();setTimeout(()=>{if(!finished)nextQuestion()},850)}
+function answer(index,button){if(answered||finished)return;answered=true;$("answers").querySelectorAll("button").forEach(b=>b.disabled=true);if(index===currentQuestion.correct){$("feedback").textContent="BENAR! PERAHU MELAJU ⚡";$("feedback").style.color="var(--lime)";const p=players.find(x=>x.id===myId);if(p){p.progress=Math.min(1,p.progress+.075);updateBoats();if(p.progress>=1)endGame(p)}}else{$("feedback").textContent="SALAH! PERAHU TETAP";$("feedback").style.color="var(--pink)"}if(mode==="online")sendState();setTimeout(()=>{if(!finished)nextQuestion()},850)}
 function botTurn(){botTimers.forEach(clearTimeout);botTimers=[];if(mode!=="offline")return;players.filter(p=>p.bot).forEach(p=>{const delay=1200+Math.random()*2500;botTimers.push(setTimeout(()=>{if(finished)return;const correct=Math.random()<p.skill;if(correct){p.progress=Math.min(1,p.progress+.045+Math.random()*.055);updateBoats();if(p.progress>=1)endGame(p)}},delay))})}
-function endGame(p){if(finished)return;finished=true;botTimers.forEach(clearTimeout);$("winnerTitle").textContent=p.id===myId?"YOU WIN!":"🏆 "+p.name+" WINS!";$("winnerText").textContent=p.id===myId?"Legendary rowing! Kamu berhasil jadi juara.":"Race over! Try again and take the crown."; $("resultModal").classList.add("show")}
+function endGame(p){if(finished)return;finished=true;botTimers.forEach(clearTimeout);$("winnerTitle").textContent=p.id===myId?"KAMU MENANG!":"🏆 "+p.name+" MENANG!";$("winnerText").textContent=p.id===myId?"Dayungan legendaris! Kamu berhasil menjadi juara.":"Balapan selesai! Coba lagi dan rebut mahkota juara."; $("resultModal").classList.add("show")}
 function beginQuestionLoop(){nextQuestion()}
 async function startGame(){
  myId=makeId();const name=($("playerName").value.trim()||"Rower").slice(0,16);room=($("roomCode").value.trim().toUpperCase()||Math.random().toString(36).slice(2,8).toUpperCase());
  players=[{id:myId,name,color:PALETTE[colorIndex][1],progress:0,bot:false,skill:1}];
- if(mode==="offline"){for(let i=1;i<4;i++)players.push({id:"bot"+i,name:["Splash Bot","Turbo Duck","Wave.exe"][i-1],color:PALETTE[(colorIndex+i*5)%20][1],progress:0,bot:true,skill:.55+i*.08})}
+ if(mode==="offline"){for(let i=1;i<4;i++)players.push({id:"bot"+i,name:["Bot Ciprat","Bebek Turbo","Gelombang.exe"][i-1],color:PALETTE[(colorIndex+i*5)%20][1],progress:0,bot:true,skill:.55+i*.08})}
  else{
    if(!sb){alert("Supabase belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_KEY di script, atau pilih Offline.");return}
-   $("startBtn").disabled=true;$("startBtn").textContent="CONNECTING…";
-   try{await connectRoom(name)}catch(err){alert("Tidak bisa masuk room: "+err.message);$("startBtn").disabled=false;$("startBtn").textContent="START RACE 🚀";return}
+   $("startBtn").disabled=true;$("startBtn").textContent="MENGHUBUNGKAN…";
+   try{await connectRoom(name)}catch(err){alert("Tidak bisa masuk room: "+err.message);$("startBtn").disabled=false;$("startBtn").textContent="MULAI BALAPAN 🚀";return}
  }
- $("setup").classList.remove("active");$("game").classList.add("active");$("statusPill").textContent=mode==="online"?"LIVE • ONLINE":"OFFLINE • BOTS";$("raceTitle").textContent=mode==="online"?"ROOM "+room:"RIVER RACE";renderTrack();beginQuestionLoop();if(mode==="online")sendState();
+ $("setup").classList.remove("active");$("game").classList.add("active");$("statusPill").textContent=mode==="online"?"LANGSUNG • DARING":"LURING • BOT";$("raceTitle").textContent=mode==="online"?"RUANG "+room:"BALAP SUNGAI";renderTrack();beginQuestionLoop();if(mode==="online")sendState();
 }
 $("startBtn").onclick=startGame;
 function sendState(){if(!channel)return;const me=players.find(p=>p.id===myId);channel.send({type:"broadcast",event:"state",payload:{id:myId,name:me?.name,color:me?.color,progress:me?.progress||0,room,subject,level}})}
@@ -189,8 +189,8 @@ async function connectRoom(name){
  channel.on("presence",{event:"sync"},()=>{const pres=channel.presenceState();Object.values(pres).flat().forEach(presence=>{if(presence.id===myId)return;if(!players.some(p=>p.id===presence.id)&&players.length<4)players.push({...presence,progress:0,bot:false})});renderTrack()});
  await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(new Error("Connection timeout")),10000);channel.subscribe(async status=>{if(status==="SUBSCRIBED"){clearTimeout(timeout);await channel.track({id:myId,name,color:PALETTE[colorIndex][1],progress:0});resolve()}if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){clearTimeout(timeout);reject(new Error(status))}})});
 }
-$("leaveBtn").onclick=()=>{finished=true;botTimers.forEach(clearTimeout);if(channel){sb.removeChannel(channel);channel=null}$("game").classList.remove("active");$("setup").classList.add("active");$("resultModal").classList.remove("show");$("startBtn").disabled=false;$("startBtn").textContent="START RACE 🚀"};
-$("againBtn").onclick=()=>{if(channel){sb.removeChannel(channel);channel=null}$("resultModal").classList.remove("show");$("game").classList.remove("active");$("setup").classList.add("active");$("startBtn").disabled=false;$("startBtn").textContent="START RACE 🚀";finished=false;questionNo=0};
+$("leaveBtn").onclick=()=>{finished=true;botTimers.forEach(clearTimeout);if(channel){sb.removeChannel(channel);channel=null}$("game").classList.remove("active");$("setup").classList.add("active");$("resultModal").classList.remove("show");$("startBtn").disabled=false;$("startBtn").textContent="MULAI BALAPAN 🚀"};
+$("againBtn").onclick=()=>{if(channel){sb.removeChannel(channel);channel=null}$("resultModal").classList.remove("show");$("game").classList.remove("active");$("setup").classList.add("active");$("startBtn").disabled=false;$("startBtn").textContent="MULAI BALAPAN 🚀";finished=false;questionNo=0};
 $("homeBtn").onclick=$("leaveBtn").onclick;
 </script>
 </body>
